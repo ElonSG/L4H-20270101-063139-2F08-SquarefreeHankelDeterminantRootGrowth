@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At order one the tested sum is two, giving the sole entry one. At order two the maximal sum is four, giving a zero at the last entry.",
+      "clause": "rule",
+      "conclusion": "The target forms the integer determinant of the same squarefree indicator matrix specified on line 5.",
+      "definitions": "The corresponding one-based indices are i.val plus one and j.val plus one. Their sum is i.val plus j.val plus two.",
+      "dependencies": "Mathlib supplies the natural-number Squarefree predicate and the integer Matrix.det. The definition uses no conjectural premise.",
+      "hypotheses": "The source uses positive orders. The auxiliary definition extends to order zero and agrees on every positive order.",
+      "nonvacuity": "Order two already exercises both branches of the indicator and gives the nontrivial determinant minus one.",
+      "quantifiers": "For each natural order, both indices run through every element of Fin n exactly once in the matrix definition.",
+      "scope_and_credit": "This clause transcribes Zhi-Wei Sun's determinant rule. Credit for the matching external Lean definition belongs to Sudharsan Rajendiran.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-one value is one. Modifying the value at order zero or any other finite set of orders leaves the atTop limit unchanged.",
+      "clause": "growth",
+      "conclusion": "Tendsto to the real atTop filter expresses divergence to positive infinity as in the second conjectural sentence of line 6.",
+      "definitions": "The integer determinant is cast to a real, its absolute value is taken, and the exponent is the real reciprocal of the order.",
+      "dependencies": "This uses the determinant rule, the real absolute value, real powers and the atTop filters, with no appeal to the other conjecture.",
+      "hypotheses": "The target uses the natural atTop filter, so the behavior at order zero has no effect on the eventual statement.",
+      "nonvacuity": "The limit concerns an infinite, unbounded domain of positive orders. The independently checked finite table cannot imply it.",
+      "quantifiers": "For every real lower bound the real absolute root must eventually exceed it along all sufficiently large natural orders.",
+      "scope_and_credit": "The absolute-root divergence is Sun's second conjecture in the original OEIS entry. It has its own clause and direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2fee3a47b712afeb7d3e21f4871584cb45303134eb285220c213c19cc5f7cffb",
+  "repository": "lean4human/L4H-20270101-063139-2F08-SquarefreeHankelDeterminantRootGrowth",
+  "reviewer_operation": "site-review-LvvzPDI2rH_-koK21LP9sF4kPm7SRXwLkJJo7eR5US8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target states the second conjecture, divergence of the real absolute nth root along all sufficiently large orders. The two clauses jointly cover the squarefree entry rule, the signed integer determinant and the exact conjectural conclusion. Both frozen digests matched and the submitted Lean text elaborated with Lean 4.35.0 at trust zero.",
+  "source_digest": "593d37b557bcf1e370ba2bfc2c6329cf25cc52942ddd613a1a6338ea8b0afeff",
+  "target_id": "proposition"
+}
