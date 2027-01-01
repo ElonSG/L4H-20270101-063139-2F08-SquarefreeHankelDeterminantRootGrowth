@@ -1,0 +1,1 @@
+The original note and Lean module in this directory are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). Linked sources retain their respective terms.
