@@ -32,14 +32,17 @@ their scope, so the determinant conjecture remains open.
 
 ## Earlier results and the missing range
 
-[Sun's question](https://github.com/oeis/oeisdata/blob/9b59c758280f870fb681f548fc4827e5ee2fc91c/seq/A228/A228549.seq#L5-L6) asks about the determinant. We use the
-[cutoff estimate by wanghuan-520 and collaborators](https://github.com/wanghuan-520/L4H-20270101-063139-2F08-SquarefreeHankelDeterminantRootGrowth/blob/9dd2bcdb51767986f77d249d72b441819ed8ad6e/docs/research/squarefree-hankel-spectral-bounds/spectral-bounds.md)
-and the primitive frequency representation described in
-[loning's fixed-index calculation](https://github.com/lean4human/L4H-20270101-063139-2F08-SquarefreeHankelDeterminantRootGrowth/issues/2#issuecomment-8294374867). The former controls the
-size at large rank and the latter gives the limit for each fixed index.
-The new step is to use a mean-square bound on nonorthogonality that works
-when the number of Fourier columns grows but is $o(n)$. This replaces the fixed-index argument's order of limits with a bound
-on the number of exceptional directions.
+[Sun's question](https://github.com/oeis/oeisdata/blob/9b59c758280f870fb681f548fc4827e5ee2fc91c/seq/A228/A228549.seq#L5-L6) asks about the determinant.
+We build on wanghuan-520 and collaborators' two-grid difference map, Gram
+estimate and rectangular singular-value correction (lines 67–90 of
+the linked note), and on loning's fixed-index signed lists (discussion
+checked 2027-01-02). This revises the credit in our first version.
+Here Parseval bounds the grid energy directly. We track both signs
+at growing indices and sum the quantitative errors to obtain
+$\sum_j s_j(A)^{3/2}=(C\delta^{3/2}/3)\log n+O(1)$.
+
+
+[Earlier cutoff and Gram estimate](https://github.com/wanghuan-520/L4H-20270101-063139-2F08-SquarefreeHankelDeterminantRootGrowth/blob/9dd2bcdb51767986f77d249d72b441819ed8ad6e/docs/research/squarefree-hankel-spectral-bounds/spectral-bounds.md#L67-L90) · [Fixed-index calculation](https://github.com/lean4human/L4H-20270101-063139-2F08-SquarefreeHankelDeterminantRootGrowth/issues/2#issuecomment-8294374867) · [Baake and Grimm, equation (12)](https://iopscience.iop.org/article/10.1088/1742-5468/ab02f2)
 
 ## Elementary energy estimate for two grids
 
@@ -220,8 +223,19 @@ lean +leanprover/lean4:v4.35.0 --trust=0 -j2 -DwarningAsError=true -o GridEnergy
 leanchecker +leanprover/lean4:v4.35.0 -v GridEnergy
 ```
 
-The Codex coordinator derived the estimate, perturbation argument and
-critical moment and verified the finite grid inequality in Lean. A
+The Codex coordinator adapted the earlier Gram comparison to both signs, derived the
+critical moment and verified the grid inequality in Lean. A
 parallel Codex contributor supplied the elementary counting argument and
 another reviewed the moving-threshold estimates. Original contributions
 are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Bounded error in the critical moment](Quantitative.md) ·
+[Quantitative existence of nonzero leading determinants](NonzeroOrders.md)
+
+[Explicit gap bound](ExplicitGap.md) · [Large principal minors](PrincipalProducts.md)
+
+A parallel Codex contributor supplied the explicit constants and the
+principal-minor argument. The latter gives a determinant root of order
+$n^{1/3}$ for some principal submatrix of size proportional to $n$.
+Its indices need not be the first consecutive indices. These written
+arguments and the finite Lean files share the license above.
